@@ -155,6 +155,16 @@ claude
 </details>
 
 <details>
+<summary><b>Windows 输入 claude 报「无法加载 claude.ps1，因为在此系统上禁止运行脚本」？</b></summary>
+
+PowerShell 默认禁止运行脚本（执行策略 Restricted）。新版安装包已自动处理；老版本装的在 PowerShell 里运行下面一行后重试即可：
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+</details>
+
+<details>
 <summary><b>npm 一直卡住，或报错含 proxy / ECONNREFUSED 127.0.0.1？</b></summary>
 
 开着加速器 / VPN，代理拦截了 npm。npmmirror 是国内源，**关掉加速器 / VPN** 后重新运行安装包即可。

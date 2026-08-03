@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 #  Claude Code + DeepSeek 一键安装脚本 (国内网络优化版)
 #  适用：Windows 10 / 11
 #  全程使用国内镜像，避免下载失败
@@ -153,6 +153,19 @@ try {
     Write-Err "Claude Code 安装失败：$($_.Exception.Message)"
     Read-Host "按回车退出"
     exit 1
+}
+
+# 放开当前用户的 PowerShell 执行策略，否则装完后在 PowerShell 里运行 claude
+# 会报「无法加载 claude.ps1，因为在此系统上禁止运行脚本」（默认 Restricted）
+try {
+    $pol = Get-ExecutionPolicy -Scope CurrentUser
+    if ($pol -eq "Undefined" -or $pol -eq "Restricted" -or $pol -eq "AllSigned") {
+        Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
+        Write-Ok "已将 PowerShell 执行策略设为 RemoteSigned（否则 claude 命令无法运行）"
+    }
+} catch {
+    Write-Warn "执行策略设置失败。若运行 claude 提示「禁止运行脚本」，请手动执行："
+    Write-Warn "Set-ExecutionPolicy -Scope CurrentUser RemoteSigned"
 }
 
 # 检测是否存在多个 claude（不同安装方式的残留），PATH 靠前的才会被运行

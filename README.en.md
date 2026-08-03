@@ -136,6 +136,16 @@ Env vars only apply to newly opened terminals. Close all terminal windows, open 
 </details>
 
 <details>
+<summary><b>Windows: "claude.ps1 cannot be loaded because running scripts is disabled"?</b></summary>
+
+PowerShell blocks scripts by default (Restricted execution policy). The latest installer handles this automatically; if you installed with an older version, run this once in PowerShell and retry:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+</details>
+
+<details>
 <summary><b>npm hangs, or errors mention proxy / ECONNREFUSED 127.0.0.1?</b></summary>
 
 A VPN/accelerator is intercepting npm. npmmirror is a domestic source — **turn off your VPN/accelerator** and re-run the installer.

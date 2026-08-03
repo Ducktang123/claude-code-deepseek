@@ -146,7 +146,14 @@
      原因：key 错、失效，或账户没充值（DeepSeek 无免费额度）。
      解决：去 platform.deepseek.com 确认 key 正确、账户已充值。
 
-  ⑤ 改了 key / 环境变量后不生效
+  ⑤ 输入 claude 报 "无法加载 claude.ps1，因为在此系统上禁止运行脚本"
+     原因：PowerShell 默认禁止运行脚本（执行策略 Restricted）。
+           新版安装包已自动处理；老版本装的会遇到。
+     解决：在 PowerShell 里运行下面一行，然后重新输入 claude：
+           Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+     （或者改用 CMD（命令提示符）运行 claude，不受此限制。）
+
+  ⑥ 改了 key / 环境变量后不生效
      原因：环境变量只对"新开的"终端生效。
      解决：关闭所有终端窗口，重新开一个，再运行 claude。
 
